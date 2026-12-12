@@ -1,10 +1,37 @@
 # Minusgradern
 
-Negativa tal, bråk och decimaltal för åk 7–9, gjord för åk 8 (matematik, kapitlet "Tal och räkning"). Ren HTML,
-CSS och JavaScript utan byggsteg, byggd på Skolappars startmall "stationer" (`core.js` är motorn, `num.js` räknar
-med exakta bråk, `tasks.js` skapar uppgifterna och `app.js` har modellerna och uppgiftsmotorn).
+Negativa tal, bråk och decimaltal för högstadiet – utforska en modell, gissa först och räkna sedan allt svårare uppgifter.
+
+![Minusgradern](https://www.skolappar.org/images/ab58215e72ebe837efa6ae6204349cb3.png)
+
+**Spela:** https://minusgradern.skolappar.org · **På Skolappar:** [skolappar.org/app/minusgradern](https://www.skolappar.org/app/minusgradern) · öppen källkod (MIT)
+
+## Om appen
+
+Fem stationer och en blandad utmaning för kapitlet Tal och räkning, gjord för åk 8: termometern och tallinjen, räkna med minus, bråk och blandad form, räkna med bråk, samt decimaltal och avrundning. Varje station börjar med en modell att utforska och en gissning, och har sedan sex uppgifter som klättrar från Nivå 1 (åk 7) till Kluring. Eleven svarar på en knappsats med minustecken, decimalkomma och bråk, eller väljer bland svar byggda på vanliga misstag. Fel svar får en förklaring av just det misstaget, ledtrådar finns i tre steg och missade uppgifter kommer tillbaka. Lgr22 matematik 7–9: MA.7-9.1.1, 1.4 och 1.5. Inga konton, ingen reklam.
+
+## Läroplanen
+
+Minusgradern följer Lgr22 och tränar det här centrala innehållet:
+
+- **Matematik, åk 7–9 – Taluppfattning och tals användning:** Reella tal och deras egenskaper samt talens användning i matematiska situationer. (MA.7-9.1.1)
+- **Matematik, åk 7–9 – Taluppfattning och tals användning:** Matematiska lagar och regler samt deras användning vid beräkningar med tal i bråk-, decimal- och potensform. (MA.7-9.1.4)
+- **Matematik, åk 7–9 – Taluppfattning och tals användning:** Metoder för beräkningar med tal i bråk- och decimalform vid överslagsräkning, huvudräkning och skriftlig beräkning. Användning av digitala verktyg vid beräkningar. (MA.7-9.1.5)
+
+## Om Skolappar
+
+Minusgradern är en av apparna på [Skolappar](https://www.skolappar.org) – enkla pedagogiska appar som föräldrar bygger för att göra lärande tillgängligt för alla barn. Apparna följer svensk läroplan (Lgr22), är gratis att använda och är öppen källkod. Minusgradern körs på [Shipholm](https://shipholm.com), som driftar appar på servrar i EU.
+
+## Kör lokalt
+
+Vanlig HTML, CSS och JavaScript utan byggsteg. Servera mappen med valfri webbserver:
+
+```bash
+python3 -m http.server 8080
+```
 
 ## Upplägg
+
 Varje station börjar med en **modell att utforska** och en fråga där eleven gissar först. Ett räknat exempel finns
 att öppna. Sedan kommer sex uppgifter som klättrar från **Nivå 1 (åk 7)** via Nivå 2 (åk 8) och Nivå 3 (åk 9) till
 **Kluring**. Rätt på första försöket ger en nivå upp, två missar en nivå ned. Ledtrådar finns i tre steg
@@ -18,6 +45,7 @@ svar får en förklaring av just det misstaget. Är värdet rätt men formen fel
 säger appen det utan att räkna det som fel. När uppgiften är klar ritas den i modellen.
 
 ## Stationer
+
 1. **Tallinjen och termometern** – dra i en termometer, markera en temperatur och se skillnaden till en annan,
    delad vid 0. Läsa av tallinjen, jämföra, skillnad och förändring, mitt emellan, medeltemperatur och SMHI:s
    rekord (Kluring).
@@ -32,16 +60,18 @@ säger appen det utan att räkna det som fel. När uppgiften är klar ritas den 
    decimaltal, vilka tal som avrundas till ett givet tal.
 6. **Blandad utmaning** – åtta uppgifter från alla stationer, från Nivå 2.
 
-## Lgr22 (matematik 7–9)
-- **MA.7-9.1.1** Reella tal och deras egenskaper samt talens användning i matematiska situationer.
-- **MA.7-9.1.4** Matematiska lagar och regler samt deras användning vid beräkningar med tal i bråk-, decimal- och
-  potensform.
-- **MA.7-9.1.5** Metoder för beräkningar med tal i bråk- och decimalform vid överslagsräkning, huvudräkning och
-  skriftlig beräkning. Användning av digitala verktyg vid beräkningar.
-
-Samma id:n står i `curriculum.json` och i appens ruta "För dig som är vuxen".
-
 ## Integritet
+
 Inget konto, ingen reklam, inga uppgifter om barn. Stjärnor, nivåer och ljudval sparas bara i `localStorage`
 (nycklar som börjar med `minusgradern:`). Den enda externa filen är Skolappars `kotten.js` (anonyma räkningar av
 omgångar). Ingen talsyntes och inga ljudfiler; ljuden görs i webbläsaren.
+
+## Bygg en egen app
+
+Koppla din AI-agent (Claude, ChatGPT, Cursor med flera) till `https://www.skolappar.org/mcp`. Agenten får byggguiden, färdiga startmallar, maskoten Kotten och kontrollerna, och den skickar in den färdiga appen för granskning.
+
+Appen kan publiceras var som helst med en publik https-adress. [Shipholm](https://shipholm.com) är gjort för det: agenten publicerar i ett steg, varje push till `main` blir en ny version och appen körs i Europa.
+
+## Licens
+
+Koden är öppen källkod under MIT-licensen – se [LICENSE](LICENSE).
